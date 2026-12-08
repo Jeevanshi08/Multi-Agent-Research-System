@@ -1,90 +1,93 @@
 # Multi-Agent Research System
  
-An AI-powered multi-agent research platform that coordinates specialised agents to gather information, analyse evidence, validate findings and generate structured research reports.
+An AI-powered multi-agent research assistant that plans research tasks, gathers web information, analyses findings, reviews evidence and generates structured reports.
  
 ## Architecture
  
-User Query → Planner Agent → Research Agent → Analysis Agent → Critic Agent → Synthesis Agent → Research Report
+User Query
+→ Planner Agent
+→ Research Agent
+→ Source Validation
+→ Analyst Agent
+→ Critic Agent
+→ Synthesis Agent
+→ Final Research Report
  
-## Technology Stack
+## Tech Stack
  
 - Python
 - FastAPI
 - Groq LLM API
 - OpenAI Python SDK
 - DuckDuckGo Search
+- Streamlit
 - Pydantic
 - Pytest
  
 ## Agents
  
-1. Planner: Decomposes research questions.
-2. Researcher: Gathers web information.
-3. Analyst: Analyses collected evidence.
-4. Critic: Reviews research quality.
-5. Synthesizer: Generates the final report.
+1. Planner Agent – Decomposes research questions.
+2. Research Agent – Collects web search results.
+3. Analyst Agent – Analyses gathered information.
+4. Critic Agent – Reviews research quality.
+5. Synthesizer Agent – Generates the final report.
  
 ## Features
  
 - Multi-agent orchestration
-- Web research integration
-- LLM-powered analysis
-- Research validation
-- Structured API responses
-- Secure API key configuration
+- LLM-powered research planning
+- Web search integration
+- Source validation and deduplication
+- Research analysis and review
+- FastAPI backend
+- Streamlit dashboard
+- Markdown report download
+- Automated tests
+- GitHub Actions CI
  
 ## Setup
  
-```bash
+Install dependencies:
+ 
 pip install -r requirements.txt
-cp .env.example .env
-AI Tools Directory - dealsbe.com
-Find useful AI tools for content, code, design, research, and automation.
  
-cat > tests/test_api.py <<'EOF'
-from fastapi.testclient import TestClient
-from app.main import app
-import app.main as main_module
+Copy .env.example to .env and configure:
  
-client = TestClient(app)
+GROQ_API_KEY=your_api_key
+MODEL_NAME=openai/gpt-oss-20b
  
+Never commit your actual API key.
  
-def test_root():
-    response = client.get("/")
-    assert response.status_code == 200
-    assert response.json()["status"] == "healthy"
+## Run Backend
  
+uvicorn app.main:app --host 0.0.0.0 --port 8000
  
-def test_health():
-    response = client.get("/health")
-    assert response.status_code == 200
+## Run Dashboard
  
+streamlit run dashboard.py
  
-def test_research_success(monkeypatch):
-    def fake_research(query):
-        return {
-            "query": query,
-            "status": "completed",
-            "final_report": "Test research report",
-            "sources": []
-        }
+Configure API_BASE_URL when using a separately hosted backend.
  
-    monkeypatch.setattr(
-        main_module, "run_research", fake_research
-    )
+## Run Tests
  
-    response = client.post(
-        "/research",
-        json={"query": "Research Agentic AI applications"}
-    )
+pytest -v
  
-    assert response.status_code == 200
-    assert response.json()["status"] == "completed"
+## Current Limitations
  
+- Sequential agent execution.
+- Search snippets rather than full webpage extraction.
+- Basic source validation, not factual verification.
+- Live end-to-end execution and deployment require separate verification.
  
-def test_research_invalid_query():
-    response = client.post(
-        "/research",
-        json={"query": "AI"}
-    )
-    assert response.status_code == 422
+## Future Improvements
+ 
+- LangGraph orchestration
+- Parallel agent execution
+- Structured report validation
+- Citation-level evidence tracking
+- Agent evaluation metrics
+- Production deployment and monitoring
+ 
+## Author
+ 
+Jeevanshi Gautam
